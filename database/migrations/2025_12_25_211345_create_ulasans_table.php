@@ -15,7 +15,7 @@ return new class extends Migration
         $table->id('ulasanID');
         $table->foreignId('userID')->constrained('users')->onDelete('cascade');
         $table->foreignId('tempatID')->constrained('tempats', 'tempatID')->onDelete('cascade');
-        $table->integer('rating'); // Angka 1-5
+        $table->integer('rating'); 
         $table->text('komentar')->nullable();
         $table->timestamps();
     });

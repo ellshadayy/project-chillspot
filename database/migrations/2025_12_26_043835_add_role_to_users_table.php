@@ -12,7 +12,6 @@ return new class extends Migration
     public function up()
 {
     Schema::table('users', function (Blueprint $table) {
-        // Default adalah 'user', nanti akunmu kita ubah manual jadi 'admin'
         $table->string('role')->default('user')->after('email'); 
     });
 }

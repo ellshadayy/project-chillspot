@@ -6,7 +6,7 @@
                 Halo, <span class="text-indigo-600">{{ Auth::user()->name }}!</span> 
             </h2>
             <p class="text-gray-500 font-medium mt-1">
-                Sudah siap menemukan bersantai hari ini?
+                Sudah siap menemukan tempat bersantai hari ini?
             </p>
         </div>
     </div>
@@ -134,11 +134,11 @@
                             @endif
                         </h3>
                     </div>
-                    <span class="text-xs font-bold bg-gray-100 px-4 py-2 rounded-full text-gray-500 uppercase">{{ $allTempat->count() }} Pilihan</span>
+                    <span class="text-xs font-bold bg-gray-100 px-4 py-2 rounded-full text-gray-500 uppercase">{{ $tempats->count() }} Pilihan</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    @forelse($allTempat as $t)
+                    @forelse($tempats as $t)
                         <div class="bg-white border border-gray-100 rounded-3xl shadow-sm overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col h-full group">
                             <a href="{{ route('tempat.show', $t->tempatID) }}" class="relative h-44 overflow-hidden block">
                                 <img src="{{ asset('img/' . ($t->foto ?? 'default.jpg')) }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">

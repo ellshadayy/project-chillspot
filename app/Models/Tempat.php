@@ -2,17 +2,18 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Tempat extends Model
 {
-    // Nama tabel di database
+    use HasFactory;
     protected $table = 'tempats';
 
-    // Nama Primary Key-nya (karena kamu pakai tempatID, bukan id)
+    
     protected $primaryKey = 'tempatID';
 
-    // Kolom yang boleh diisi
+    
     protected $fillable = [
         'namaTempat', 
         'lokasi', 
@@ -26,7 +27,7 @@ class Tempat extends Model
 
     public function ulasans()
     {
-    // Ini menghubungkan Tempat dengan banyak Ulasan
+    
     return $this->hasMany(Ulasan::class, 'tempatID', 'tempatID');
     }
 }

@@ -11,10 +11,9 @@ return new class extends Migration
      */
     public function up(){
     Schema::table('tempats', function (Blueprint $table) {
-        $table->dropColumn('suasana'); // Hapus yang lama
+        $table->dropColumn('suasana'); 
         $table->string('aktivitas')->default('Nongkrong')->after('namaTempat');
-        // Kolom 'tipe' (Area) pastikan sudah ada, jika belum:
-        // $table->string('tipe')->default('Indoor')->after('aktivitas');
+     
     });
     }
 

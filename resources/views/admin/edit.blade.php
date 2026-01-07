@@ -21,18 +21,31 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Suasana</label>
-                            <select name="suasana" required class="w-full border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-100 transition">
-                                <option value="Tenang" {{ $tempat->suasana == 'Tenang' ? 'selected' : '' }}>Tenang</option>
-                                <option value="Santai" {{ $tempat->suasana == 'Santai' ? 'selected' : '' }}>Santai</option>
-                                <option value="Formal" {{ $tempat->suasana == 'Formal' ? 'selected' : '' }}>Formal</option>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Pilihan Aktivitas</label>
+                            <select name="aktivitas" required class="w-full border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-100 transition">
+                                <option value="Kerja / Nugas" {{ $tempat->aktivitas == 'Kerja / Nugas' ? 'selected' : '' }}>Kerja / Nugas</option>
+                                <option value="Nongkrong" {{ $tempat->aktivitas == 'Nongkrong' ? 'selected' : '' }}>Nongkrong</option>
+                                <option value="Meeting" {{ $tempat->aktivitas == 'Meeting' ? 'selected' : '' }}>Meeting</option>
+                                <option value="Me Time" {{ $tempat->aktivitas == 'Me Time' ? 'selected' : '' }}>Me Time</option>
+                                <option value="Keluarga" {{ $tempat->aktivitas == 'Keluarga' ? 'selected' : '' }}>Keluarga</option>
                             </select>
                         </div>
                     </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Tipe Area</label>
+                            <select name="tipe" required class="w-full border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-100 transition">
+                                <option value="Indoor" {{ $tempat->tipe == 'Indoor' ? 'selected' : '' }}>Indoor</option>
+                                <option value="Outdoor" {{ $tempat->tipe == 'Outdoor' ? 'selected' : '' }}>Outdoor</option>
+                                <option value="Keduanya" {{ $tempat->tipe == 'Keduanya' ? 'selected' : '' }}>Keduanya</option>
+                            </select>
+                        </div>
 
-                    <div>
-                        <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Alamat Lengkap</label>
-                        <input type="text" name="lokasi" value="{{ $tempat->lokasi }}" required class="w-full border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-100 transition">
+                        <div>
+                            <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Alamat Lengkap</label>
+                            <input type="text" name="lokasi" value="{{ $tempat->lokasi }}" required class="w-full border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-100 transition">
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -46,7 +59,7 @@
                             <input type="url" name="linkGmaps" value="{{ $tempat->linkGmaps }}" class="w-full border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-100 transition">
                         </div>
                     </div>
-
+                    
                     <div>
                         <label class="block text-xs font-black text-gray-400 uppercase tracking-widest mb-2">Deskripsi Tempat</label>
                         <textarea name="deskripsi" rows="4" required class="w-full border-gray-200 rounded-2xl focus:ring-4 focus:ring-blue-100 transition">{{ $tempat->deskripsi }}</textarea>

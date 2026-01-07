@@ -9,7 +9,7 @@ class Bookmark extends Model
     protected $table = 'bookmarks';
     protected $primaryKey = 'bookmarkID';
 
-    // Izinkan kolom-kolom ini diisi sesuai Class Diagram
+    
     protected $fillable = [
         'userID',
         'tempatID',

@@ -27,7 +27,7 @@
             Cari Tempat <span class="text-indigo-600">Bersantai</span> Makin Gampang.
         </h2>
         <p class="text-gray-500 text-base md:pr-20">
-            Temukan ribuan tempat dengan suasana yang pas buat kamu.
+            Temukan berbagai tempat dengan suasana yang pas buat kamu.
         </p>
         </div>
 

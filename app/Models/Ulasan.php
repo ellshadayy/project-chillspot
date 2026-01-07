@@ -17,7 +17,6 @@ class Ulasan extends Model
 
     public function user()
     {
-    // Ini menghubungkan Ulasan dengan User yang menulisnya
     return $this->belongsTo(User::class, 'userID', 'id');
     }
 }

@@ -20,7 +20,7 @@ class BookmarkController extends Controller
             Bookmark::create([
                 'userID' => Auth::id(),
                 'tempatID' => $request->tempatID,
-                'tanggalSimpan' => Carbon::now(), // Sesuai atribut di Class Diagram
+                'tanggalSimpan' => Carbon::now(), 
             ]);
             return back()->with('success', 'Tempat berhasil disimpan ke Bookmark!');
         }
