@@ -79,7 +79,8 @@
                         @endforeach
                     </div>
                 </div>
-            </div>
+                
+                </div>
 
             <div class="bg-white p-8 rounded-3xl shadow-xl">
                 <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
@@ -101,7 +102,6 @@
                             <tr class="text-gray-400 text-[10px] uppercase font-bold border-b tracking-widest">
                                 <th class="p-4">Nama Tempat</th>
                                 <th class="p-4">Lokasi</th>
-                                <th class="p-4">Suasana</th>
                                 <th class="p-4 text-center">Aksi</th>
                             </tr>
                         </thead>
@@ -114,11 +114,6 @@
                                 </td>
                                 <td class="p-4 text-sm text-gray-600 italic">{{ Str::limit($t->lokasi, 40) }}</td>
                                 <td class="p-4 text-center">
-                                    <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-[10px] font-black uppercase">
-                                        {{ $t->suasana }}
-                                    </span>
-                                </td>
-                                <td class="p-4">
                                     <div class="flex justify-center gap-2">
                                         <a href="{{ route('admin.tempat.edit', $t->tempatID) }}" class="text-blue-500 font-bold text-[10px] border border-blue-200 px-3 py-1 rounded-xl hover:bg-blue-600 hover:text-white transition">
                                             EDIT

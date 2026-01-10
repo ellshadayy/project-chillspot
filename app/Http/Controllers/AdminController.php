@@ -59,15 +59,27 @@ class AdminController extends Controller
 
         $data = $request->all();
 
-        if ($request->hasFile('foto')) {
-            $file = $request->file('foto');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('img'), $namaFile);
-            $data['foto'] = $namaFile;
-        }
+        try {
+            if ($request->hasFile('foto')) {
+                // Operasi File System yang berisiko
+                $file = $request->file('foto');
+                $namaFile = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('img'), $namaFile);
+                $data['foto'] = $namaFile;
+            }
 
-        Tempat::create($data);
+            // Operasi Database yang berisiko
+            Tempat::create($data); 
+        
         return redirect()->route('admin.dashboard')->with('success', 'Tempat baru berhasil ditambahkan!');
+
+        } catch (Exception $e) {
+            // Log Error untuk Analisis
+            Log::error('Gagal menambahkan tempat baru: ' . $e->getMessage()); 
+            
+            // Kembalikan ke halaman sebelumnya dengan pesan error
+            return redirect()->back()->withInput()->with('error', 'Terjadi kesalahan sistem saat menyimpan data. Error: ' . $e->getMessage());
+        }
     }
 
     public function edit($id)
